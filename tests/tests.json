@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Owner creates a farm entry",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "owner authentication",
+      "admin role authorization",
+      "record create and persistence"
+    ],
+    "description": "Verify the owner signs in, creates an inventory item and sees it persist after reload.",
+    "steps": [
+      "Sign in with the app owner's AppDeploy account",
+      "Open Inventory and create a record named Dairy Meal",
+      "Refresh and reopen Inventory"
+    ],
+    "expected": "Dairy Meal is listed and the owner sees administrator actions."
+  },
+  {
+    "name": "Viewer is prevented from writing",
+    "viewport": "desktop",
+    "covers": ["viewer access boundary", "server-enforced forbidden writes"],
+    "description": "Verify an ordinary account can read but cannot create or delete farm records.",
+    "steps": [
+      "Sign in as a non-owner account",
+      "Open the Herd section",
+      "Try to submit a direct create request"
+    ],
+    "expected": "Viewer has read-only controls and backend write calls are denied."
+  },
+  {
+    "name": "Mobile user saves milk record",
+    "viewport": "mobile",
+    "covers": [
+      "responsive mobile UI",
+      "milk record creation",
+      "database persistence"
+    ],
+    "description": "Verify the mobile layout supports saving and reloading a milk yield entry.",
+    "steps": [
+      "Sign in as app owner",
+      "Open Milk and create DK-001 milk record",
+      "Refresh the app"
+    ],
+    "expected": "The new milk entry is visible after reload and the mobile form is usable."
+  },
+  {
+    "name": "Validate required name and delete safely",
+    "viewport": "desktop",
+    "covers": [
+      "form validation",
+      "record deletion confirmation",
+      "destructive action guardrail"
+    ],
+    "description": "Ensure empty entries are blocked and deletion requires explicit confirmation.",
+    "steps": [
+      "Open new entry form and submit without a name",
+      "Observe required-field validation",
+      "Create a test row and delete it, confirming the prompt"
+    ],
+    "expected": "The empty form is not saved and the confirmed row is removed."
+  }
+]
